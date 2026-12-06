@@ -1,0 +1,142 @@
+{
+  "name": "PrimeNest Knowledge Base Ingestion",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "4c994159-896d-4979-8484-f64e3379a706",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f8f81662-0a22-447d-b6a4-89adc0ac4533",
+              "name": "knowledge_base",
+              "value": "PRIMENEST REALTY — DEMO KNOWLEDGE BASE\n\nABOUT US PrimeNest Realty is a fictional real estate company specializing in residential rentals and property sales in Lagos, Nigeria.\n\nBUSINESS HOURS Monday to Friday: 9 AM – 6 PM. Saturday: 10 AM – 3 PM. Sunday: Closed.\n\nDEMO PROPERTY LISTINGS\n\nProperty PN001\nLocation: Lekki Phase 1\nType: Two-bedroom apartment\nAnnual rent: NGN 4,500,000\nFeatures: 24-hour security, parking, fitted kitchen.\n\nProperty PN002\nLocation: Ajah\nType: Three-bedroom terrace duplex\nAnnual rent: NGN 3,200,000\nFeatures: Gated estate, parking, balcony.\n\nProperty PN003\nLocation: Ikoyi\nType: Three-bedroom luxury apartment\nAnnual rent: NGN 12,000,000\nFeatures: Swimming pool, gym, backup power.\n\nINSPECTION POLICY Property inspections require 24 hours' notice. Inspections are free of charge.\n\nPAYMENT POLICY Payments are only made after property verification and signing the tenancy agreement.\n\nCUSTOMER SUPPORT Unresolved enquiries should be referred to a human property consultant.\n\nAll listings and policies above are fictional and intended for demonstration purposes.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "5642b1b0-6691-4afe-94d1-766b7933aa33",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "tableName": {
+          "__rl": true,
+          "value": "documents",
+          "mode": "list",
+          "cachedResultName": "documents"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreSupabase",
+      "typeVersion": 1.4,
+      "position": [
+        448,
+        0
+      ],
+      "id": "099125c8-2986-4f1d-9f94-a8e59bdd2061",
+      "name": "Supabase Vector Store"
+    },
+    {
+      "parameters": {
+        "options": {},
+        "model": "text-embedding-3-small"
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        496,
+        208
+      ],
+      "id": "44afdbd9-ef87-48cc-aa00-74b344724fa4",
+      "name": "Embeddings OpenAI"
+    },
+    {
+      "parameters": {
+        "jsonMode": "expressionData",
+        "jsonData": "={{ $json.knowledge_base }}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1.1,
+      "position": [
+        624,
+        160
+      ],
+      "id": "44a64507-eb2b-445e-97e7-c008a581a73d",
+      "name": "Default Data Loader"
+    }
+  ],
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Supabase Vector Store",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings OpenAI": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Supabase Vector Store",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Default Data Loader": {
+      "ai_document": [
+        [
+          {
+            "node": "Supabase Vector Store",
+            "type": "ai_document",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "active": false,
+  "pinData": {},
+  "tags": []
+}
