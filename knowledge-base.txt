@@ -1,0 +1,33 @@
+PRIMENEST REALTY — DEMO KNOWLEDGE BASE
+
+ABOUT US PrimeNest Realty is a fictional real estate company specializing in residential rentals and property sales in Lagos, Nigeria.
+
+BUSINESS HOURS Monday to Friday: 9 AM – 6 PM. Saturday: 10 AM – 3 PM. Sunday: Closed.
+
+DEMO PROPERTY LISTINGS
+
+Property PN001
+Location: Lekki Phase 1
+Type: Two-bedroom apartment
+Annual rent: NGN 4,500,000
+Features: 24-hour security, parking, fitted kitchen.
+
+Property PN002
+Location: Ajah
+Type: Three-bedroom terrace duplex
+Annual rent: NGN 3,200,000
+Features: Gated estate, parking, balcony.
+
+Property PN003
+Location: Ikoyi
+Type: Three-bedroom luxury apartment
+Annual rent: NGN 12,000,000
+Features: Swimming pool, gym, backup power.
+
+INSPECTION POLICY Property inspections require 24 hours' notice. Inspections are free of charge.
+
+PAYMENT POLICY Payments are only made after property verification and signing the tenancy agreement.
+
+CUSTOMER SUPPORT Unresolved enquiries should be referred to a human property consultant.
+
+All listings and policies above are fictional and intended for demonstration purposes.
